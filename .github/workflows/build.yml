@@ -39,7 +39,7 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.actor }}
           GITHUB_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
-         run: ./gradlew :patches:generatePatchesList
+        run: ./gradlew :patches:generatePatchesList
 
       - name: Run unit tests
         env:
