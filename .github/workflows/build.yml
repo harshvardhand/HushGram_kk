@@ -32,6 +32,9 @@ jobs:
       - name: Cache Gradle
         uses: gradle/actions/setup-gradle@v3
 
+       - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
       - name: Generate patches list
         env:
           GITHUB_ACTOR: ${{ github.actor }}
