@@ -27,30 +27,30 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-         packages: "platform-tools platforms;android-34 build-tools;34.0.0"
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
 
       - name: Cache Gradle
         uses: gradle/actions/setup-gradle@v3
 
-       - name: Make gradlew executable
+      - name: Make gradlew executable
         run: chmod +x ./gradlew
 
       - name: Generate patches list
         env:
           GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
         run: ./gradlew :patches:generatePatchesList
 
       - name: Run unit tests
         env:
           GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
         run: ./gradlew :patches:test :extensions:instagram:testDebugUnitTest
 
       - name: Build patch bundle
         env:
           GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
         run: ./gradlew :patches:buildAndroid
 
       - name: Upload bundle artifact
